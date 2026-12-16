@@ -16,6 +16,7 @@ Look at the repo root and one or two levels down (skip `node_modules`, `bin`, `o
 | always | `pixsmith-core` |
 | `*.sln`, `*.slnx`, `*.csproj`, `global.json` | `pixsmith-dotnet` |
 | `Dockerfile`, `docker-compose*.yml`, `compose*.yaml`, `Containerfile` | `pixsmith-containers` |
+| `package.json`, `package-lock.json`, `.npmrc` | `pixsmith-npm` |
 
 If a stack is present that no plugin covers yet, mention it — it may deserve a new plugin in the PixSmith.Claude repo (see the `new-skill` skill).
 
@@ -44,6 +45,7 @@ Only list the plugins detected in step 1. If the file already has other keys (pe
 For the detected languages, apply the "Enforce it in the project" sections of these skills:
 - `always-use-braces`: `.editorconfig` + `EnforceCodeStyleInBuild` for .NET, ESLint `curly` for JS/TS.
 - `always-await`: typescript-eslint async rules for JS/TS. For .NET, CS1998/CS4014 as errors, with opposing analyzers turned off and test projects exempt.
+- `npm-pinned-versions` (npm projects): commit an `.npmrc` with `save-exact=true`, then pin any ranged versions in `package.json` to the versions the lockfile already resolved.
 
 Merge into any existing config rather than replacing it.
 

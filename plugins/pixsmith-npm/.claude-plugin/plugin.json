@@ -1,0 +1,6 @@
+{
+  "name": "pixsmith-npm",
+  "version": "0.1.0",
+  "description": "npm / Node.js package management: exact pinned versions, lockfiles and reproducible installs.",
+  "author": { "name": "JothibPixSmith" }
+}

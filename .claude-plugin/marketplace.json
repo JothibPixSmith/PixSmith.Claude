@@ -41,6 +41,19 @@
         "podman",
         "compose"
       ]
+    },
+    {
+      "name": "pixsmith-npm",
+      "source": "./plugins/pixsmith-npm",
+      "description": "npm / Node.js package management: exact pinned versions, lockfiles and reproducible installs.",
+      "category": "stack",
+      "keywords": [
+        "npm",
+        "node",
+        "javascript",
+        "typescript",
+        "package.json"
+      ]
     }
   ]
 }
