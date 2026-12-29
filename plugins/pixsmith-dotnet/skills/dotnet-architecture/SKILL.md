@@ -1,6 +1,6 @@
 ---
 name: dotnet-architecture
-description: PixSmith .NET solution conventions — onion architecture layering, project naming and src/tests layout, Result<T> error handling, nullable and implicit usings. Use when creating a new .NET solution or project, adding a class or service and deciding which layer it belongs in, or reviewing .NET code for layering violations.
+description: PixSmith .NET solution conventions — onion architecture layering, project naming and src/tests layout, Result<T> error handling, an interface for every service and repository, nullable and implicit usings. Use when creating a new .NET solution or project, adding a class or service and deciding which layer it belongs in, or reviewing .NET code for layering violations.
 ---
 
 # .NET architecture conventions
@@ -42,6 +42,14 @@ Domain ← Application ← Infrastructure ← API/Web/Cli
 - **API/Web** is the composition root: DI registration, middleware, controllers. Controllers are thin — map request → service call → HTTP result.
 
 When asked where something goes, answer by this direction: if it needs a framework type, it can't be in Domain.
+
+## Every service and repository has an interface
+
+- Every service class `XService` has a matching `IXService`, and every repository class `XRepository` has a matching `IXRepository`. No exceptions for "simple" or single-implementation classes. Add the interface in the same change as the class.
+- Consumers (controllers, other services) depend on the interface only, never on the concrete class. Register each pair in DI as `services.AddScoped<IXService, XService>()` (or the lifetime the solution already uses).
+- The interface declares every public member of the class. Keep the two in sync: a public method missing from the interface is a bug.
+- Repository interfaces sit closer to the domain than their implementations (see above). Service interfaces go wherever the solution already keeps them; if it has none yet, put them in the Services project next to the implementation.
+- When reviewing .NET code, flag any service or repository without an interface, and any consumer that injects the concrete type.
 
 ## Errors: `Result<T>`, not exceptions
 
